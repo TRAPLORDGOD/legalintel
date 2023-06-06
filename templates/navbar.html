@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+      /* Matrix theme colors */
+      :root {
+        --matrix-green: #8D06BD;
+        --matrix-black: #8D06BD;
+      }
+
+      /* Navbar styles */
+      nav {
+        background: linear-gradient(to right, #000000 80%, #8D06BD 99%);
+        color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        border-radius: 10px;
+      }
+
+      nav a {
+        color: #ffffff;
+        text-decoration: none;
+        margin-left: 20px;
+        font-size: 1.2em;
+        font-weight: bold;
+        transition: color 0.3s ease-in-out;
+      }
+
+      nav a:hover {
+        color: #ff1493;
+      }
+
+      /* Scroll animation */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Whitepaper section styles */
+      #whitepaper-section {
+        padding-top: 50px; /* Adjust the padding-top value as needed */
+      }
+
+      #privacy-policy {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: transparent;
+        text-align: center;
+        font-size: 18px;
+        color: #ffffff;
+        font-weight: bold;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0s linear 0.3s, opacity 0.3s;
+      }
+
+      #privacy-policy.active {
+        visibility: visible;
+        opacity: 1;
+        transition-delay: 0s;
+      }
+
+      #privacy-policy a {
+        color: #ffffff;
+        text-decoration: none;
+        transition: color 0.3s ease-in-out;
+      }
+
+      #privacy-policy a:hover {
+        color: #ff1493;
+      }
+    </style>
+    <script>
+      var prevScrollPos = window.pageYOffset;
+function checkScrollPosition() {
+  var windowHeight = window.innerHeight;
+  var documentHeight = document.documentElement.scrollHeight;
+  var currentPosition = window.scrollY;
+  var scrollDirection = "";
+
+  if (currentPosition > prevScrollPos) {
+    scrollDirection = "down";
+  } else {
+    scrollDirection = "up";
+  }
+
+  if (scrollDirection === "down" && currentPosition + windowHeight >= documentHeight) {
+    showPrivacyPolicy();
+  } else {
+    hidePrivacyPolicy();
+  }
+
+  prevScrollPos = currentPosition;
+}
+
+function showPrivacyPolicy() {
+  var privacyPolicy = document.getElementById("privacy-policy");
+  privacyPolicy.style.visibility = "visible";
+  privacyPolicy.style.opacity = 1;
+}
+
+function hidePrivacyPolicy() {
+  var privacyPolicy = document.getElementById("privacy-policy");
+  privacyPolicy.style.visibility = "hidden";
+  privacyPolicy.style.opacity = 0;
+}
+
+window.addEventListener("scroll", checkScrollPosition);
+
+window.addEventListener("DOMContentLoaded", function() {
+  var privacyPolicy = document.getElementById("privacy-policy");
+  hidePrivacyPolicy();
+});
+
+    </script>
+  </head>
+  <body>
+    <nav>
+      <div>
+        <a href="{{ url_for('index') }}">LEGALINTEL</a>
+      </div>
+      <div>
+        <a href="{{ url_for('whitepaper') }}" target="_blank">Whitepaper</a>
+      </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+    {% block body %}{% endblock %}
+    <section id="whitepaper-section">
+      {% block whitepaper %}{% endblock %}
+    </section>
+    <div id="privacy-policy">
+      <a href="https://docs.google.com/document/d/1odXo9TVXnCxxuSZoza_GG2GsvX2jjUi3EozM8W6bql8/edit?usp=sharing" target="_blank">Privacy Policy</a>
+    </div>
+  </body>
+</html>
